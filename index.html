@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#166573">
+  <title>Tennessee Care Connect</title>
+  <style>
+    :root {
+      --ink: #103e48;
+      --deep: #166573;
+      --blue: #1a7f8e;
+      --blue-pale: #e2f4f4;
+      --state-muted: #c9ebf2;
+      --green: #58b747;
+      --green-deep: #347f57;
+      --robin-egg: #5fc2c8;
+      --daybreak: #f28a87;
+      --sunshine: #fdb913;
+      --tangerine: #f36f38;
+      --paper: #ffffff;
+      --white: #fff;
+      --line: #a9c8c6;
+      --display: "Bodoni MT", "Didot", "Palatino Linotype", "Book Antiqua", serif;
+      --body: "Avenir Next", Avenir, "Century Gothic", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+    .masthead {
+      min-height: 140px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(12px, 2vw, 32px);
+      padding: 16px clamp(22px, 6vw, 92px);
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .insignia {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: start;
+      width: 56px;
+      height: 70px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      opacity: .82;
+    }
+    .masthead-title {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: center;
+      margin: 0;
+      color: var(--deep);
+      text-align: center;
+      font: 700 clamp(30px, 4.8vw, 68px)/.96 var(--display);
+      letter-spacing: -.045em;
+    }
+    .brand-mark-section {
+      padding: 0 0 clamp(26px, 4vw, 48px);
+      background: var(--white);
+    }
+    .van-logo {
+      width: min(560px, 88vw);
+      aspect-ratio: 1;
+      margin: 0 auto;
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 12px solid var(--robin-egg);
+      border-radius: 50%;
+      background: var(--deep);
+      box-shadow: 0 18px 42px rgba(16, 62, 72, .18);
+      padding: 0;
+      color: inherit;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .van-logo:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 6px;
+    }
+    .van-arriving {
+      display: block;
+      width: 96%;
+      height: auto;
+      object-fit: contain;
+      opacity: 0;
+      transform: translateX(115vw);
+      transition: transform 1.4s cubic-bezier(.16, 1, .3, 1), opacity .3s ease;
+      pointer-events: none;
+    }
+    .van-logo.is-active .van-arriving {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .logo-lettering {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .logo-lettering text {
+      font-family: var(--display);
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-anchor: middle;
+    }
+    .logo-lettering .top-copy {
+      fill: var(--white);
+      font-size: 26px;
+    }
+    .logo-lettering .bottom-copy {
+      fill: var(--white);
+      font-size: 30px;
+      letter-spacing: .035em;
+    }
+    .van-logo.is-active .logo-lettering {
+      z-index: 1;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    main { overflow: hidden; }
+    .wrap { width: min(1280px, calc(100% - 44px)); margin-inline: auto; }
+    .film-section { padding: clamp(28px, 5vw, 70px) 0 40px; }
+    .film-frame {
+      height: clamp(260px, 49vw, 630px);
+      position: relative;
+      background: var(--robin-egg);
+      box-shadow: none;
+    }
+    .intro-video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--deep);
+      object-fit: contain;
+    }
+    .caption-slot {
+      margin-top: 22px;
+      width: min(550px, 100%);
+      min-height: 74px;
+      margin-inline: auto;
+      padding: 22px 28px;
+      background: var(--white);
+      box-shadow: 0 12px 32px rgba(22,101,115,.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      text-align: center;
+      color: var(--green-deep);
+      font-family: var(--body);
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: normal;
+      line-height: 1.5;
+    }
+    .map-section {
+      padding: clamp(54px, 8vw, 110px) 0 clamp(70px, 9vw, 128px);
+      background: var(--white);
+      position: relative;
+    }
+    .map-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(260px, .8fr);
+      align-items: center;
+      gap: clamp(28px, 5vw, 76px);
+    }
+    .map-board {
+      padding: clamp(14px, 2.8vw, 38px);
+      background: var(--white);
+      box-shadow: 0 18px 46px rgba(22,101,115,.14);
+    }
+    .state-map {
+      --cell: clamp(31px, 4.1vw, 54px);
+      display: grid;
+      grid-template-columns: repeat(12, var(--cell));
+      grid-template-rows: repeat(7, var(--cell));
+      gap: clamp(3px, .5vw, 7px);
+      width: max-content;
+      max-width: 100%;
+      margin-inline: auto;
+      align-items: stretch;
+      justify-items: stretch;
+    }
+    .state {
+      border: 1px solid var(--white);
+      color: var(--deep);
+      background: var(--state-muted);
+      font: 700 clamp(10px, 1vw, 13px)/1 var(--body);
+      letter-spacing: .045em;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+    }
+    .state-inactive { cursor: default; }
+    .state-active {
+      border: 1px solid var(--green);
+      color: var(--deep);
+      background: var(--green);
+      cursor: pointer;
+      transition: background-color .16s ease, color .16s ease;
+    }
+    .state-active:hover, .state-active:focus-visible, .state-active[aria-pressed="true"] {
+      color: var(--white);
+      background: var(--green-deep);
+      outline: none;
+    }
+    .state-active:focus-visible { outline: 2px solid var(--deep); outline-offset: 3px; }
+    .map-panel {
+      min-height: 370px;
+      padding: 10px 0 10px clamp(22px, 3.5vw, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+    .state-name {
+      min-height: 46px;
+      margin: 0 0 26px;
+      width: 100%;
+      color: var(--deep);
+      font: 500 clamp(26px, 3.3vw, 43px)/1.05 var(--display);
+      letter-spacing: -.025em;
+      text-align: left;
+    }
+    .state-note {
+      min-height: 194px;
+      background: var(--white);
+      box-shadow: 0 16px 40px rgba(22,101,115,.13);
+      padding: 28px;
+      color: var(--green-deep);
+      font-family: var(--body);
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: normal;
+      line-height: 1.5;
+    }
+    .panel-emblem {
+      width: 32px; height: 44px;
+      object-fit: contain;
+      margin: 27px 0 0;
+      mix-blend-mode: multiply;
+      opacity: .7;
+    }
+    .plan-section {
+      padding: clamp(64px, 8vw, 112px) 0;
+      background: #f2fbfb;
+      color: var(--ink);
+    }
+    .plan-intro {
+      width: min(760px, 100%);
+      margin: 0 auto clamp(32px, 4vw, 48px);
+      text-align: center;
+    }
+    .plan-title {
+      margin: 0 0 16px;
+      color: var(--deep);
+      font: 700 clamp(34px, 5vw, 60px)/1 var(--display);
+      letter-spacing: -.035em;
+    }
+    .plan-lede {
+      margin: 0;
+      font: 500 1.1rem/1.55 var(--body);
+    }
+    .plan-principles {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(14px, 2vw, 22px);
+    }
+    .plan-card {
+      min-height: 196px;
+      padding: clamp(24px, 3vw, 34px);
+      box-shadow: 0 16px 38px rgba(16, 62, 72, .13);
+    }
+    .plan-card:nth-child(1), .plan-card:nth-child(2) { background: var(--blue); color: var(--white); }
+    .plan-card:nth-child(3) { background: var(--deep); color: var(--white); }
+    .plan-card h3, .plan-pilot h3, .plan-categories h3, .source-group h3 {
+      margin: 0 0 12px;
+      font: 700 1.35rem/1.2 var(--display);
+    }
+    .plan-card p, .plan-pilot p, .plan-categories p {
+      margin: 0;
+      font: 500 1rem/1.5 var(--body);
+    }
+    .plan-categories {
+      margin-top: clamp(20px, 3vw, 32px);
+      padding: clamp(24px, 3.5vw, 38px);
+      background: var(--white);
+      box-shadow: 0 14px 34px rgba(16, 62, 72, .1);
+      text-align: center;
+    }
+    .plan-categories h3 { color: var(--deep); }
+    .plan-categories p { line-height: 1.9; }
+    .plan-pilot {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, .8fr);
+      align-items: center;
+      gap: clamp(24px, 4vw, 52px);
+      margin-top: clamp(20px, 3vw, 32px);
+      padding: clamp(28px, 4vw, 46px);
+      background: var(--deep);
+      color: var(--white);
+      box-shadow: 0 16px 38px rgba(16, 62, 72, .16);
+    }
+    .plan-pilot h3 { font-size: clamp(26px, 3vw, 36px); }
+    .pilot-metrics {
+      margin: 0;
+      padding-left: 1.2rem;
+      font: 500 1rem/1.6 var(--body);
+    }
+    .pilot-metrics li { padding-left: .2rem; margin: .25rem 0; }
+    .action-section {
+      position: relative;
+      overflow: hidden;
+      background: var(--deep);
+      color: var(--white);
+      padding: clamp(64px, 9vw, 132px) 0 clamp(72px, 10vw, 145px);
+    }
+    .action-grid {
+      display: block;
+    }
+    .action-statement {
+      margin-bottom: clamp(28px, 4vw, 48px);
+      text-align: center;
+    }
+    .action-title {
+      margin: 0;
+      color: var(--white);
+      font: 500 clamp(36px, 6vw, 76px)/.98 var(--display);
+      letter-spacing: -.045em;
+    }
+    .action-title strong { color: var(--robin-egg); font-weight: 500; }
+    .action-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(14px, 2vw, 24px);
+      align-items: start;
+    }
+    .action-card {
+      overflow: hidden;
+      color: var(--ink);
+      background: var(--white);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, .14);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .action-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, .19);
+    }
+    .action-card-trigger {
+      width: 100%;
+      min-height: 92px;
+      padding: 22px 24px;
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--white);
+      color: var(--deep);
+      text-align: left;
+      cursor: pointer;
+      font: 700 1.05rem/1.24 var(--body);
+    }
+    .action-card-trigger[aria-expanded="true"] {
+      background: var(--blue-pale);
+    }
+    .action-card-trigger:focus-visible {
+      outline: 3px solid var(--robin-egg);
+      outline-offset: -4px;
+    }
+    .action-card-symbol {
+      flex: 0 0 auto;
+      color: var(--blue);
+      font: 400 1.5rem/1 var(--body);
+    }
+    .action-card-content {
+      padding: 0 24px 22px;
+      font: 400 1rem/1.5 var(--body);
+    }
+    .action-card-content ul {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .action-card-content li {
+      margin: 0 0 .72rem;
+      padding-left: .15rem;
+    }
+    .action-card-content li:last-child { margin-bottom: 0; }
+    .action-card-content[hidden] { display: none; }
+    @media (max-width: 860px) {
+      .map-layout { grid-template-columns: 1fr; }
+      .map-panel { min-height: 250px; padding: 24px 0 0; }
+      .state-note { min-height: 140px; }
+      .action-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .plan-principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .plan-card:last-child { grid-column: 1 / -1; }
+      .plan-pilot { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .masthead {
+        min-height: 96px;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        grid-template-rows: auto;
+        padding: 14px 16px;
+        gap: 8px;
+      }
+      .insignia { grid-column: 1; grid-row: 1; width: 40px; height: 52px; align-self: center; }
+      .masthead-title { grid-column: 2; grid-row: 1; font-size: clamp(22px, 6vw, 30px); }
+      .van-logo { width: min(88vw, 560px); }
+      .logo-lettering .top-copy { font-size: 26px; }
+      .logo-lettering .bottom-copy { font-size: 30px; }
+      .wrap { width: min(100% - 32px, 1280px); }
+      .state-map { --cell: clamp(23px, 6.3vw, 36px); gap: 3px; }
+      .map-board { padding: 12px 8px; overflow-x: auto; }
+      .action-cards { grid-template-columns: 1fr; }
+      .plan-principles { grid-template-columns: 1fr; }
+      .plan-card:last-child { grid-column: auto; }
+      .plan-pilot { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+      .van-arriving { transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead" aria-label="Project masthead">
+    <img class="insignia" src="assets/medical-emblem.webp" alt="">
+    <h1 class="masthead-title">Tennessee Care Connect</h1>
+  </header>
+  <main>
+    <section class="film-section" aria-label="Video and caption area">
+      <div class="wrap">
+        <div class="film-frame">
+          <video class="intro-video" controls playsinline preload="metadata" poster="assets/video-poster.jpg" aria-label="Urban versus rural Tennessee and healthcare accessibility">
+            <source src="assets/tennessee-care-connect-intro.mp4" type="video/mp4">
+            Your browser does not support embedded video.
+          </video>
+        </div>
+        <div class="caption-slot" aria-label="Video caption">
+          <p>Health accessibility in Tennessee isn't always the same.</p>
+          <p>Do what you can to make a difference.</p>
+        </div>
+      </div>
+    </section>
+    <section class="brand-mark-section" aria-label="Tennessee Care Connect van logo">
+      <div class="wrap">
+        <button class="van-logo" type="button" aria-label="Play the Tennessee Care Connect van arrival animation" aria-pressed="false">
+          <img class="van-arriving" src="assets/tennessee-care-connect-van.png" alt="" aria-hidden="true">
+          <svg class="logo-lettering" viewBox="0 0 560 560" aria-hidden="true" focusable="false">
+            <defs>
+              <path id="logo-top-arc-one" d="M 60 280 A 220 220 0 0 1 500 280"></path>
+              <path id="logo-top-arc-two" d="M 95 280 A 185 185 0 0 1 465 280"></path>
+              <path id="logo-bottom-arc" d="M 72 280 A 208 208 0 0 0 488 280"></path>
+            </defs>
+            <text class="top-copy"><textPath href="#logo-top-arc-one" startOffset="50%">Bringing Medical Care</textPath></text>
+            <text class="top-copy"><textPath href="#logo-top-arc-two" startOffset="50%">to All of Tennessee</textPath></text>
+            <text class="bottom-copy"><textPath href="#logo-bottom-arc" startOffset="50%">Tennessee care Connect</textPath></text>
+          </svg>
+          <span class="sr-only">Click to bring the van into the logo.</span>
+        </button>
+      </div>
+    </section>
+    <section class="map-section" aria-label="Interactive state map">
+      <div class="wrap">
+        <div class="map-layout">
+          <div class="map-board">
+            <div class="state-map" id="state-map" role="group" aria-label="States with resource-directory examples"></div>
+          </div>
+          <aside class="map-panel" aria-live="polite">
+            <h2 class="state-name" id="state-name"></h2>
+            <div class="state-note" id="state-note" aria-label="State information">Hover over a green state to explore its local resource-directory example.</div>
+            <img class="panel-emblem" src="assets/medical-emblem.webp" alt="">
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section class="plan-section" aria-labelledby="plan-title">
+      <div class="wrap">
+        <div class="plan-intro">
+          <h2 class="plan-title" id="plan-title">The Tennessee Plan</h2>
+          <p class="plan-lede">Build on proven local resource guides so people in rural Tennessee can find the care and support already available in their communities.</p>
+        </div>
+        <div class="plan-principles">
+          <article class="plan-card">
+            <h3>County by county</h3>
+            <p>Create a separate directory for each rural county, reflecting the clinics, providers, and services available locally.</p>
+          </article>
+          <article class="plan-card">
+            <h3>Verified every year</h3>
+            <p>Local health departments and community partners review listings each year, including contact details, availability, and eligibility.</p>
+          </article>
+          <article class="plan-card">
+            <h3>Print and digital</h3>
+            <p>Offer searchable online directories and printed copies through local health departments and familiar community locations.</p>
+          </article>
+        </div>
+        <div class="plan-categories">
+          <h3>What each directory can include</h3>
+          <p>Medical services · Financial assistance · Transportation · Community resources</p>
+        </div>
+        <div class="plan-pilot">
+          <div>
+            <h3>Start with one county</h3>
+            <p>Pilot the directory in one rural county, learn what works, and use the results to guide expansion across Tennessee.</p>
+          </div>
+          <ul class="pilot-metrics">
+            <li>Directories distributed</li>
+            <li>Residents reached</li>
+            <li>Resources verified</li>
+            <li>Residents connected with services</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="action-section" aria-label="Audience action area">
+      <div class="wrap action-grid">
+        <div class="action-statement">
+          <h2 class="action-title">What <strong>YOU</strong> Can Do</h2>
+        </div>
+        <div class="action-cards">
+          <article class="action-card">
+            <button class="action-card-trigger" type="button" aria-expanded="false" aria-controls="action-resource">
+              <span>Be a resource in your community</span><span class="action-card-symbol" aria-hidden="true">+</span>
+            </button>
+            <div class="action-card-content" id="action-resource" hidden>
+              <ul>
+                <li>Share information about free clinics, health departments, and low-cost resources.</li>
+                <li>Help someone find a local doctor, dentist, or mental health provider.</li>
+                <li>Keep a list of local health resources that friends, family, and neighbors can access.</li>
+                <li>Help older adults navigate online patient portals or schedule appointments.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="action-card">
+            <button class="action-card-trigger" type="button" aria-expanded="false" aria-controls="action-support">
+              <span>Support your local community</span><span class="action-card-symbol" aria-hidden="true">+</span>
+            </button>
+            <div class="action-card-content" id="action-support" hidden>
+              <ul>
+                <li>Volunteer at a free clinic or community health event.</li>
+                <li>Donate unused toiletries, canned goods, or gently used clothes.</li>
+                <li>Support community organizations addressing food insecurity, homelessness, and healthcare access.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="action-card">
+            <button class="action-card-trigger" type="button" aria-expanded="false" aria-controls="action-voice">
+              <span>Use your voice</span><span class="action-card-symbol" aria-hidden="true">+</span>
+            </button>
+            <div class="action-card-content" id="action-voice" hidden>
+              <ul>
+                <li>Contact local and state representatives about healthcare accessibility in Tennessee.</li>
+                <li>Attend county commission or local government meetings and advocate for community health resources.</li>
+                <li>Encourage your school, workplace, or community organization to host health education events.</li>
+                <li>Ask local leaders what is currently in place to address health barriers.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="action-card">
+            <button class="action-card-trigger" type="button" aria-expanded="false" aria-controls="action-conversations">
+              <span>Make health a priority in everyday conversations</span><span class="action-card-symbol" aria-hidden="true">+</span>
+            </button>
+            <div class="action-card-content" id="action-conversations" hidden>
+              <ul>
+                <li>Check in on elderly neighbors or relatives who may have difficulty accessing healthcare.</li>
+                <li>Offer to help someone research affordable healthcare options.</li>
+                <li>Talk openly about mental health and help reduce the stigma surrounding seeking care.</li>
+                <li>Learn basic first aid and CPR.</li>
+                <li>Encourage preventative care and routine health screenings.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="action-card">
+            <button class="action-card-trigger" type="button" aria-expanded="false" aria-controls="action-future">
+              <span>Think about the future of healthcare</span><span class="action-card-symbol" aria-hidden="true">+</span>
+            </button>
+            <div class="action-card-content" id="action-future" hidden>
+              <ul>
+                <li>Encourage students to explore healthcare careers in areas that need it most.</li>
+                <li>Learn about the healthcare needs of your county.</li>
+                <li>Support policies and programs that recruit healthcare professionals to rural Tennessee.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const states = [
+      ["Washington","WA",0,1],["Oregon","OR",0,2],["California","CA",0,3],
+      ["Idaho","ID",1,1],["Nevada","NV",1,2],["Arizona","AZ",1,3],
+      ["Montana","MT",2,1],["Wyoming","WY",2,2],["Utah","UT",2,3],["Colorado","CO",2,4],["New Mexico","NM",2,5],
+      ["North Dakota","ND",3,1],["South Dakota","SD",3,2],["Nebraska","NE",3,3],["Kansas","KS",3,4],["Oklahoma","OK",3,5],["Texas","TX",3,6],
+      ["Minnesota","MN",4,1],["Iowa","IA",4,2],["Missouri","MO",4,3],["Arkansas","AR",4,4],["Louisiana","LA",4,5],
+      ["Wisconsin","WI",5,1],["Illinois","IL",5,2],["Kentucky","KY",5,3],["Tennessee","TN",5,4],["Mississippi","MS",5,5],
+      ["Michigan","MI",6,1],["Indiana","IN",6,2],["Ohio","OH",6,3],["West Virginia","WV",6,4],["Alabama","AL",6,5],
+      ["New York","NY",7,1],["Pennsylvania","PA",7,2],["Virginia","VA",7,3],["North Carolina","NC",7,4],["Georgia","GA",7,5],["Florida","FL",7,6],
+      ["Vermont","VT",8,1],["New Jersey","NJ",8,2],["Maryland","MD",8,3],["South Carolina","SC",8,4],
+      ["New Hampshire","NH",9,1],["Delaware","DE",9,2],["Massachusetts","MA",10,1],["Connecticut","CT",10,2],["Rhode Island","RI",10,3],["Maine","ME",11,1],
+      ["Alaska","AK",0,6],["Hawaii","HI",1,6]
+    ];
+    const map = document.querySelector("#state-map");
+    const name = document.querySelector("#state-name");
+    const note = document.querySelector("#state-note");
+    const directoryExamples = {
+      "NC": "Carteret County’s Community Resource Guide is a county-level directory of local health resources, maintained with input from community members and providers. The County Health Department reviews it annually and invites people to report additions or changes.",
+      "NY": "Sullivan County’s Community Resource Guide connects residents with local services through both a printed edition and a digital version. Public health and rural health partners update the digital guide regularly and invite organizations to help keep listings current.",
+      "CO": "Ouray County’s Public Health Agency compiles a local guide to health-related services and invites organizations to submit corrections or new listings. The guide is updated regularly and made available online.",
+      "KS": "Cheyenne County publishes a quick guide to basic local services, including nearby health departments, clinics, and hospitals. The guide is updated annually.",
+      "AZ": "First Things First regions publish guides that bring local healthcare providers and other community services together in one place. Most guides are updated annually and can be downloaded or printed for residents to use."
+    };
+    const vanLogo = document.querySelector(".van-logo");
+    let vanAnimationRestart;
+    vanLogo.addEventListener("click", () => {
+      vanLogo.setAttribute("aria-pressed", "true");
+      vanLogo.classList.remove("is-active");
+      cancelAnimationFrame(vanAnimationRestart);
+      vanAnimationRestart = requestAnimationFrame(() => {
+        vanAnimationRestart = requestAnimationFrame(() => vanLogo.classList.add("is-active"));
+      });
+    });
+    document.querySelectorAll(".action-card-trigger").forEach((trigger) => {
+      const panel = document.getElementById(trigger.getAttribute("aria-controls"));
+      const symbol = trigger.querySelector(".action-card-symbol");
+      trigger.addEventListener("click", () => {
+        const expanded = trigger.getAttribute("aria-expanded") === "true";
+        trigger.setAttribute("aria-expanded", String(!expanded));
+        panel.hidden = expanded;
+        symbol.textContent = expanded ? "+" : "−";
+      });
+    });
+    let pinned = null;
+    function showState(stateName) {
+      name.textContent = stateName || "";
+      note.textContent = stateName
+        ? directoryExamples[states.find((state) => state[0] === stateName)?.[1]]
+        : "Hover over a green state to explore its local resource-directory example.";
+    }
+    for (const [stateName, abbr, col, row] of states) {
+      const isAvailable = Boolean(directoryExamples[abbr]);
+      const tile = document.createElement(isAvailable ? "button" : "span");
+      tile.className = `state ${isAvailable ? "state-active" : "state-inactive"}`;
+      tile.textContent = abbr;
+      tile.style.gridColumn = String(col + 1);
+      tile.style.gridRow = String(row + 1);
+      if (isAvailable) {
+        tile.type = "button";
+        tile.setAttribute("aria-label", `${stateName}: show resource directory example`);
+        tile.setAttribute("aria-pressed", "false");
+        tile.addEventListener("mouseenter", () => showState(stateName));
+        tile.addEventListener("mouseleave", () => showState(pinned));
+        tile.addEventListener("focus", () => showState(stateName));
+        tile.addEventListener("blur", () => showState(pinned));
+        tile.addEventListener("click", () => {
+          pinned = pinned === stateName ? null : stateName;
+          for (const item of map.querySelectorAll(".state-active")) {
+            item.setAttribute("aria-pressed", String(item.getAttribute("aria-label").startsWith(`${pinned}:`)));
+          }
+          showState(pinned);
+        });
+      } else {
+        tile.setAttribute("role", "img");
+        tile.setAttribute("aria-label", stateName);
+      }
+      map.append(tile);
+    }
+  </script>
+</body>
+</html>
